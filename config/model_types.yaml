@@ -1,0 +1,20 @@
+# Model type -> IMU setup and feet that carry the insole GRF (added 2026-12-02).
+# rqt_acquisition detects the type from the foot bodies of the selected .osim
+# (left: calcn_l or foot_l, right: calcn_r or foot_r) and publishes these values under
+# /rqt_acquisition/; the FlexBE state ModelTypeFromParamsState applies them.
+# Same type rule as insoles_description/nodes/insole_placement_from_model.py.
+
+gait2392:
+  feet: [calcn_l, calcn_r]
+  imu_yaml_file: imus2392.yaml
+  imu_list: [torso, pelvis, femur_l, tibia_l, talus_l, femur_r, tibia_r, talus_r]
+
+amputee_l:
+  feet: [foot_l, calcn_r]
+  imu_yaml_file: imusAmputeeL.yaml
+  imu_list: [torso, pelvis, femur_l, pylon_l, foot_l, femur_r, tibia_r, talus_r]
+
+amputee_r:
+  feet: [calcn_l, foot_r]
+  imu_yaml_file: imusAmputeeR.yaml
+  imu_list: [torso, pelvis, femur_l, tibia_l, talus_l, femur_r, pylon_r, foot_r]
